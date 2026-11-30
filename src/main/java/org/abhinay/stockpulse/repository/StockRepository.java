@@ -24,4 +24,11 @@ public class StockRepository {
     {
         return stocks;
     }
+
+    public Optional<Stock> findBySymbol(String Symbol)
+    {
+        return stocks.stream()
+                .filter(s -> s.getSymbol().equalsIgnoreCase(Symbol))
+                .findFirst();
+    }
 }
