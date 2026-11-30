@@ -2,6 +2,7 @@
 package org.abhinay.stockpulse.repository;
 
 import org.abhinay.stockpulse.model.Stock;
+import org.abhinay.stockpulse.service.StockService;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
@@ -30,5 +31,11 @@ public class StockRepository {
         return stocks.stream()
                 .filter(s -> s.getSymbol().equalsIgnoreCase(Symbol))
                 .findFirst();
+    }
+
+    public Stock save(Stock stock)
+    {
+        stocks.add(stock);
+        return stock;
     }
 }

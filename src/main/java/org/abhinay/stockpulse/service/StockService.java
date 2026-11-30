@@ -27,4 +27,9 @@ public class StockService {
     {
         return repository.findBySymbol(Symbol);
     }
+
+    public Stock addStock(Stock stock)
+    {
+        return repository.save(stock);
+    }
 }
