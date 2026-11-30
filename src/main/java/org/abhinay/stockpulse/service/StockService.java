@@ -6,6 +6,7 @@ import org.abhinay.stockpulse.repository.StockRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class StockService {
@@ -20,5 +21,10 @@ public class StockService {
     public List<Stock> getAllStocks()
     {
         return repository.findAll();
+    }
+
+    public Optional<Stock> getStock(String Symbol)
+    {
+        return repository.findBySymbol(Symbol);
     }
 }
