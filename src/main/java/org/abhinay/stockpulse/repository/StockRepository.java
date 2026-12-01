@@ -38,4 +38,20 @@ public class StockRepository {
         stocks.add(stock);
         return stock;
     }
+
+    public Optional<Stock> update(String symbol ,Stock newStock)
+    {
+        int i = 0;
+        while(i < stocks.size()) // stock.toArray.length() will convert the whole list into an array at every iteration.
+        {
+            Stock s = stocks.get(i);
+            if(s.getSymbol().equalsIgnoreCase(symbol))
+            {
+                stocks.set(i,newStock);
+                return Optional.of(newStock);
+            }
+            i++;
+        }
+        return Optional.empty();
+    }
 }
