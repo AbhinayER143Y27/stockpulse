@@ -37,4 +37,9 @@ public class StockService {
     {
         return repository.update(symbol, newStock);
     }
+
+    public boolean deleteStock(String symbol)
+    {
+        return repository.delete(symbol);
+    }
 }

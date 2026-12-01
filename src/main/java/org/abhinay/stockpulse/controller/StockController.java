@@ -47,4 +47,14 @@ public class StockController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+
+    @DeleteMapping("/{symbol}")
+    public ResponseEntity<Void> delete(@PathVariable String symbol)
+    {
+        if(service.deleteStock(symbol))
+        {
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.notFound().build();
+    }
 }

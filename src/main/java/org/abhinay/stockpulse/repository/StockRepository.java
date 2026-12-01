@@ -54,4 +54,20 @@ public class StockRepository {
         }
         return Optional.empty();
     }
+
+    public boolean delete(String symbol)
+    {
+        int i = 0;
+        while(i < stocks.size())
+        {
+            Stock s = stocks.get(i);
+            if(s.getSymbol().equalsIgnoreCase(symbol))
+            {
+                stocks.remove(i);
+                return true;
+            }
+            i++;
+        }
+        return false;
+    }
 }
