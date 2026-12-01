@@ -28,9 +28,17 @@ public class StockService {
         return repository.findBySymbol(Symbol);
     }
 
-    public Stock addStock(Stock stock)
+    public Optional<Stock> addStock(Stock stock)
     {
-        return repository.save(stock);
+        String sys = stock.getSymbol();
+        Optional<Stock> x = repository.findBySymbol(sys);
+        if(x.isPresent())
+        {
+            return Optional.empty();
+        }
+        else {
+            return Optional.of(repository.save(stock));
+        }
     }
 
     public Optional<Stock> updateStock(String symbol, Stock newStock)

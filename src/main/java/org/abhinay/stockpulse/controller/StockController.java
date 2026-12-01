@@ -36,8 +36,9 @@ public class StockController {
     @PostMapping
     public ResponseEntity<Stock> addStock (@RequestBody Stock stock)
     {
-        Stock saved = service.addStock(stock);
-        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+        return service.addStock(stock)
+                .map(saved -> ResponseEntity.status(HttpStatus.CREATED).body(saved))
+                .orElse(ResponseEntity.status(HttpStatus.CONFLICT).build());
     }
 
     @PutMapping("/{symbol}")
