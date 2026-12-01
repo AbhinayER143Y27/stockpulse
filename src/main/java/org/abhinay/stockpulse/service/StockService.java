@@ -32,4 +32,9 @@ public class StockService {
     {
         return repository.save(stock);
     }
+
+    public Optional<Stock> updateStock(String symbol, Stock newStock)
+    {
+        return repository.update(symbol, newStock);
+    }
 }

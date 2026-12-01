@@ -39,4 +39,12 @@ public class StockController {
         Stock saved = service.addStock(stock);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
+
+    @PutMapping("/{symbol}")
+    public ResponseEntity<Stock> update (@PathVariable String symbol, @RequestBody Stock newStock)
+    {
+        return service.updateStock(symbol, newStock)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
 }
