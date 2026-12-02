@@ -3,6 +3,7 @@ package org.abhinay.stockpulse.repository;
 
 import org.abhinay.stockpulse.model.Stock;
 import org.abhinay.stockpulse.service.StockService;
+import org.apache.coyote.http11.filters.IdentityOutputFilter;
 import org.springframework.stereotype.Repository;
 
 import java.io.File;
@@ -68,7 +69,12 @@ public class StockRepository {
             List<String> lines = Files.readAllLines(logFile);
             for(String line : lines)
             {
-                System.out.println("Read: " + line);
+                String[] parts = line.split("\\|");
+                int id = Integer.parseInt(parts[1]);
+                String name = parts[2];
+                Double price = Double.parseDouble(parts[3]);
+                String symbol = parts[4];
+                stocks.add(new Stock(id, name, price, symbol));
             }
         } catch (IOException e) {
             throw new UncheckedIOException(e);
