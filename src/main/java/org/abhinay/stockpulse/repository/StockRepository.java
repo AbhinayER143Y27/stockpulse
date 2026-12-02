@@ -22,6 +22,7 @@ public class StockRepository {
     private final Path logFile = Path.of("data", "stocks.log");
     public StockRepository()
     {
+        loadFromLog();
     }
 
     public List<Stock> findAll()
@@ -43,6 +44,7 @@ public class StockRepository {
         return stock;
     }
 
+    // <<<<<<<<<<<<<--------------------  AOF ------------------>>>>>>>>>>>>>>>>
     private void appendToLog(String line)
     {
         try
@@ -50,6 +52,24 @@ public class StockRepository {
             Files.createDirectories(logFile.getParent());
             Files.writeString(logFile, line + System.lineSeparator(), StandardOpenOption.CREATE, StandardOpenOption.APPEND);
 
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    private void loadFromLog()
+    {
+        if(!Files.exists(logFile))
+        {
+            return;
+        }
+        try
+        {
+            List<String> lines = Files.readAllLines(logFile);
+            for(String line : lines)
+            {
+                System.out.println("Read: " + line);
+            }
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
