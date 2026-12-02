@@ -5,6 +5,12 @@ import org.abhinay.stockpulse.model.Stock;
 import org.abhinay.stockpulse.service.StockService;
 import org.springframework.stereotype.Repository;
 
+import java.io.File;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -13,12 +19,9 @@ import java.util.Optional;
 @Repository
 public class StockRepository {
     private final List<Stock> stocks = new ArrayList<>();
-
+    private final Path logFile = Path.of("data", "stocks.log");
     public StockRepository()
     {
-        stocks.add(new Stock(1, "Infosys", 200.01, "INFO"));
-        stocks.add(new Stock(2, "Infosys", 1500.25, "INFY"));
-        stocks.add(new Stock(3, "Reliance Industries", 2900.75, "RELIANCE"));
     }
 
     public List<Stock> findAll()
@@ -35,8 +38,21 @@ public class StockRepository {
 
     public Stock save(Stock stock)
     {
+        appendToLog("ADD|" + stock.getId() + "|" + stock.getName() + "|" + stock.getPrice() + "|" + stock.getSymbol()); // "|" to make the read part easier.
         stocks.add(stock);
         return stock;
+    }
+
+    private void appendToLog(String line)
+    {
+        try
+        {
+            Files.createDirectories(logFile.getParent());
+            Files.writeString(logFile, line + System.lineSeparator(), StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 
     public Optional<Stock> update(String symbol ,Stock newStock)
