@@ -70,11 +70,17 @@ public class StockRepository {
             for(String line : lines)
             {
                 String[] parts = line.split("\\|");
-                int id = Integer.parseInt(parts[1]);
-                String name = parts[2];
-                Double price = Double.parseDouble(parts[3]);
-                String symbol = parts[4];
-                stocks.add(new Stock(id, name, price, symbol));
+                if(parts[0].equals("ADD")) {
+                    int id = Integer.parseInt(parts[1]);
+                    String name = parts[2];
+                    Double price = Double.parseDouble(parts[3]);
+                    String symbol = parts[4];
+                    stocks.add(new Stock(id, name, price, symbol));
+                }
+                else if(parts[0].equals("DEL"))
+                {
+                    stocks.remove(parts[1]);
+                }
             }
         } catch (IOException e) {
             throw new UncheckedIOException(e);
@@ -105,6 +111,7 @@ public class StockRepository {
             Stock s = stocks.get(i);
             if(s.getSymbol().equalsIgnoreCase(symbol))
             {
+                appendToLog("DEL|" + s.getSymbol());
                 stocks.remove(i);
                 return true;
             }
