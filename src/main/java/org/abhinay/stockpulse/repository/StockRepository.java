@@ -81,6 +81,23 @@ public class StockRepository {
                 {
                     stocks.removeIf(s->s.getSymbol().equalsIgnoreCase(parts[1]));
                 }
+                else if(parts[0].equals("UPDATE"))
+                {
+                    String symbol = parts[1];
+                    int i = 0;
+                    while(i < stocks.size())
+                    {
+                        Stock s = stocks.get(i);
+                        if(s.getSymbol().equalsIgnoreCase(symbol)) {
+                            stocks.set(i,new Stock(Integer.parseInt(parts[2]),parts[3],Double.parseDouble(parts[4]),parts[5]));
+                            break;
+                        }
+                        else
+                        {
+                            i++;
+                        }
+                    }
+                }
             }
         } catch (IOException e) {
             throw new UncheckedIOException(e);
@@ -95,6 +112,7 @@ public class StockRepository {
             Stock s = stocks.get(i);
             if(s.getSymbol().equalsIgnoreCase(symbol))
             {
+                appendToLog("UPDATE|" + symbol + "|" +newStock.getId() + "|" + newStock.getName() + "|" + newStock.getPrice() + "|" + newStock.getSymbol());
                 stocks.set(i,newStock);
                 return Optional.of(newStock);
             }
