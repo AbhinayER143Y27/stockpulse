@@ -79,7 +79,7 @@ public class StockRepository {
                 }
                 else if(parts[0].equals("DEL"))
                 {
-                    stocks.remove(parts[1]);
+                    stocks.removeIf(s->s.getSymbol().equalsIgnoreCase(parts[1]));
                 }
             }
         } catch (IOException e) {
