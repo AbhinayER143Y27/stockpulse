@@ -1,6 +1,7 @@
 //entry point for the incoming web requests, it has its own little logic
 package org.abhinay.stockpulse.controller;
 
+import jakarta.validation.Valid;
 import org.abhinay.stockpulse.model.Stock;
 import org.abhinay.stockpulse.service.StockService;
 import org.springframework.http.HttpStatus;
@@ -34,7 +35,7 @@ public class StockController {
     }
 
     @PostMapping
-    public ResponseEntity<Stock> addStock (@RequestBody Stock stock)
+    public ResponseEntity<Stock> addStock (@Valid @RequestBody Stock stock) //@valid is to check the object against its rules before running the method.
     {
         return service.addStock(stock)
                 .map(saved -> ResponseEntity.status(HttpStatus.CREATED).body(saved))
@@ -42,7 +43,7 @@ public class StockController {
     }
 
     @PutMapping("/{symbol}")
-    public ResponseEntity<Stock> update (@PathVariable String symbol, @RequestBody Stock newStock)
+    public ResponseEntity<Stock> update (@Valid @PathVariable String symbol, @RequestBody Stock newStock)
     {
         return service.updateStock(symbol, newStock)
                 .map(ResponseEntity::ok)

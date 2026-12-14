@@ -1,9 +1,14 @@
 package org.abhinay.stockpulse.model;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+
 public class Stock {
     private final int id;
     private final String name;
+    @Positive(message = "price must be greater than zero")
     private final double price;
+    @NotBlank(message = "symbol must not be blank")
     private final String symbol;
 
     public Stock(int id, String name, double price, String symbol) {
