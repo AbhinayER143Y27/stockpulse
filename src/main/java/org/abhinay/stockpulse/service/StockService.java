@@ -2,6 +2,7 @@
 // The rules of the business like the stocks cannot be -ve.
 package org.abhinay.stockpulse.service;
 import org.abhinay.stockpulse.model.Stock;
+import org.abhinay.stockpulse.repository.FileStockRepository;
 import org.abhinay.stockpulse.repository.StockRepository;
 import org.springframework.stereotype.Service;
 
