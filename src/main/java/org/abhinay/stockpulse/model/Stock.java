@@ -1,15 +1,19 @@
 package org.abhinay.stockpulse.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 
+@Entity
 public class Stock {
-    private final int id;
-    private final String name;
+    @Id
+    private int id;
+    private String name;
     @Positive(message = "price must be greater than zero")
-    private final double price;
+    private double price;
     @NotBlank(message = "symbol must not be blank")
-    private final String symbol;
+    private String symbol;
 
     public Stock(int id, String name, double price, String symbol) {
         this.id = id;
@@ -17,6 +21,8 @@ public class Stock {
         this.price = price;
         this.symbol = symbol;
     }
+
+    protected Stock(){}
 
     //Spring converts the getter into JSON
     public int getId() {
