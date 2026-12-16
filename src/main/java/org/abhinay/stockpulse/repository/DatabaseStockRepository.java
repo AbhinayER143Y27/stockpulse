@@ -1,9 +1,9 @@
 package org.abhinay.stockpulse.repository;
 
 import org.abhinay.stockpulse.model.Stock;
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Repository;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -39,6 +39,12 @@ public class DatabaseStockRepository implements StockRepository{
 
     @Override
     public boolean delete(String symbol) {
-        throw new UnsupportedOperationException("not yet");
+        Optional<Stock> stock = jpa.findBySymbolIgnoreCase(symbol);
+        if(stock.isPresent())
+        {
+            jpa.delete(stock.get());
+            return true;
+        }
+        return false;
     }
 }
