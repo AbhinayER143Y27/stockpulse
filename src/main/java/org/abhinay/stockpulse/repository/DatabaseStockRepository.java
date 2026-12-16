@@ -34,7 +34,14 @@ public class DatabaseStockRepository implements StockRepository{
 
     @Override
     public Optional<Stock> update(String symbol, Stock newStock) {
-        throw new UnsupportedOperationException("not yet");
+        Optional<Stock> stock = jpa.findBySymbolIgnoreCase(symbol);
+        if(stock.isPresent())
+        {
+            jpa.delete(stock.get());
+            jpa.save(newStock);
+            return Optional.of(newStock);
+        }
+        return Optional.empty();
     }
 
     @Override
