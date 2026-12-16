@@ -7,7 +7,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;
 
-@Repository
+@Repository @Primary
 public class DatabaseStockRepository implements StockRepository{
 
     private final StockJpaRepository jpa;

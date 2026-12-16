@@ -43,7 +43,7 @@ public class StockController {
     }
 
     @PutMapping("/{symbol}")
-    public ResponseEntity<Stock> update (@Valid @PathVariable String symbol, @RequestBody Stock newStock)
+    public ResponseEntity<Stock> update (@PathVariable String symbol,@Valid @RequestBody Stock newStock)
     {
         return service.updateStock(symbol, newStock)
                 .map(ResponseEntity::ok)

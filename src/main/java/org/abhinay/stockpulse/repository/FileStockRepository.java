@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Optional;
 
 // make it hold the data and some function that return the data.
-@Repository @Primary
+@Repository
 public class FileStockRepository implements StockRepository {
     private final List<Stock> stocks = new ArrayList<>();
     private final Path logFile = Path.of("data", "stocks.log");
