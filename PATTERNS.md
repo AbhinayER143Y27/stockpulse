@@ -46,3 +46,10 @@ HOW STOCKPULSE STORES DATA
     - Postgres lives on disk, so its data stays. Then I won't need the log file
       to keep stocks, but the log idea comes back later for the "black box".
     - The log file never records table creation. Hibernate creates the table.
+
+docker run flag            compose key
+--name stockpulse-db   ->  container_name
+-e POSTGRES_USER=...   ->  environment:
+-p 5432:5432           ->  ports:
+(volume)               ->  volumes:  (keeps data outside the container)
+postgres:16            ->  image:
