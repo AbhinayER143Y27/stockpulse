@@ -11,6 +11,11 @@ public class AppUser {
     @Column(nullable = false)
     String password;
 
+    public AppUser(String username, String password)
+    {
+        this.username = username;
+        this.password = password;
+    }
     protected AppUser()
     {
 
