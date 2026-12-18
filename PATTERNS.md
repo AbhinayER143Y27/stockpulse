@@ -53,3 +53,9 @@ docker run flag            compose key
 -p 5432:5432           ->  ports:
 (volume)               ->  volumes:  (keeps data outside the container)
 postgres:16            ->  image:
+
+i dont get this one in here so here is the flow of the files ust in case.
+RegisterRequest: the shape of the incoming JSON.
+UserService: "no duplicate names, hash the password, save".
+AuthController: "take the request, call the service, send 201 or 409".
+AppConfig: it creates the encoder that UserService needs.
