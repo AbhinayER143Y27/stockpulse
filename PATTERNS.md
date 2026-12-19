@@ -59,3 +59,13 @@ RegisterRequest: the shape of the incoming JSON.
 UserService: "no duplicate names, hash the password, save".
 AuthController: "take the request, call the service, send 201 or 409".
 AppConfig: it creates the encoder that UserService needs.
+
+
+redis:
+nx - means don't override if it exists.
+xx - means override no matter exists or not.
+mget or mset - it is to do multiple things in a go.
+blpop, brpop - it is there to remove but with a timer so in case the list is empty then it will wait and check for the existence for that specific amount of time and then it will simply leave with null.
+for a list to treat like a queue - do lpush and rpop.
+for a list to treat like a stack - do lpush and lpop.
+lrange message(list name) 0 -1 (0 to last) to get the complete list.
