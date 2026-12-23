@@ -2,6 +2,7 @@ package org.abhinay.stockpulse.controller;
 
 import jakarta.validation.Valid;
 import org.abhinay.stockpulse.dto.RegisterRequest;
+import org.abhinay.stockpulse.service.JwtService;
 import org.abhinay.stockpulse.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -21,15 +22,18 @@ public class AuthController {
 
     private final UserService userService;
     private final AuthenticationManager authenticationManager;
+    private final JwtService jwtService;
 
     public AuthenticationManager getAuthenticationManager () {
         return authenticationManager;
     }
 
-    public AuthController(UserService userService, AuthenticationManager authenticationManager)
+    public JwtService jwtService(){return jwtService;}
+    public AuthController(UserService userService, AuthenticationManager authenticationManager, JwtService jwtService)
     {
         this.userService = userService;
         this.authenticationManager = authenticationManager;
+        this.jwtService = jwtService;
     }
 
     @PostMapping("/register")
@@ -46,6 +50,7 @@ public class AuthController {
     {
         org.springframework.security.core.Authentication authentication = authenticationManager.
                 authenticate(new UsernamePasswordAuthenticationToken(request.user(), request.password()));
-        return ResponseEntity.ok(Map.of("username",authentication.getName()));
+        String Token = jwtService.generateToken(authentication.getName());
+        return ResponseEntity.ok(Map.of("token", Token));
     }
 }

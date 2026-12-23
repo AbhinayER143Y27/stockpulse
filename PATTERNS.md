@@ -69,3 +69,5 @@ blpop, brpop - it is there to remove but with a timer so in case the list is emp
 for a list to treat like a queue - do lpush and rpop.
 for a list to treat like a stack - do lpush and lpop.
 lrange message(list name) 0 -1 (0 to last) to get the complete list.
+
+The popup you got in Chrome was httpBasic, and Chrome kept sending the same username and password until you cleared it. Moving your clock forward changed nothing, because Basic Auth has no expiry and the server only checks what arrives.
