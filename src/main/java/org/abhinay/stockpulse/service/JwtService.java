@@ -1,5 +1,7 @@
 package org.abhinay.stockpulse.service;
 
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
@@ -29,5 +31,31 @@ public class JwtService {
                 .setExpiration(new Date(System.currentTimeMillis() + oneHour))
                 .signWith(key, SignatureAlgorithm.HS256)
                 .compact();
+    }
+
+    private Claims extractAllClaims(String token) //Issued at, expiry, subject and all are the things which known after opening the token and that is under it.
+    {
+        return Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(token).getBody();
+    }
+
+    public String extractUsername(String token) {
+        Claims name = extractAllClaims(token);
+        String subject = name.getSubject();
+        return subject;
+    }
+
+    public boolean isTokenValid(String token, String username)
+    {
+        try
+        {
+            Claims claims = extractAllClaims(token);
+            boolean sameUser = claims.getSubject().equals(username);
+            boolean notExpired = claims.getExpiration().after(new Date());
+            return sameUser && notExpired;
+        }
+        catch(JwtException e)
+        {
+            return false;
+        }
     }
 }
