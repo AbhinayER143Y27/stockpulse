@@ -28,7 +28,6 @@ public class SecurityConfig{
                 auth->auth.requestMatchers("/auth/**").permitAll()
                         .anyRequest().authenticated()
         );
-        http.httpBasic(Customizer.withDefaults());
         http.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
