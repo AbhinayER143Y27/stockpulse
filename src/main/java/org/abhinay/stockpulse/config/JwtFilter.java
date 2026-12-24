@@ -10,7 +10,6 @@ import org.abhinay.stockpulse.service.JwtService;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -34,9 +33,9 @@ public class JwtFilter extends OncePerRequestFilter {
         {
             String token = header.substring(7);
             try
-            {
+            {//from this
                 String username = jwtService.extractUsername(token);
-                if (username != null && SecurityContextHolder.getContext().getAuthentication() == null)
+                if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) //if it is not null then why to validate teh authentication again
                 {
                     UserDetails userDetails = userDetailsService.loadUserByUsername(username);
                     if(jwtService.isTokenValid(token, userDetails.getUsername()))
@@ -46,7 +45,7 @@ public class JwtFilter extends OncePerRequestFilter {
                         SecurityContextHolder.getContext().setAuthentication(authToken);
                     }
                 }
-            }
+            }//to this line
             catch (JwtException e)
             {
 
