@@ -73,3 +73,8 @@ lrange message(list name) 0 -1 (0 to last) to get the complete list.
 The popup you got in Chrome was httpBasic, and Chrome kept sending the same username and password until you cleared it. Moving your clock forward changed nothing, because Basic Auth has no expiry and the server only checks what arrives.
 
 Issued at, expiry, subject and all are the things which known after opening the token and that is under Claims.
+The link is JpaRepository<WatchlistItem, Long>. The first type in the brackets tells Spring which entity this repository handles. At startup, Spring follows a chain:
+
+It reads WatchlistItem from the brackets.
+It sees that WatchlistItem has @Entity, so it knows this class is a table. The table's name is watchlist_item, the one you saw in Postgres.
+It reads the fields of that class: id, username, symbol. Those are the columns.
