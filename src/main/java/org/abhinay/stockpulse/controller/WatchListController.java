@@ -2,8 +2,10 @@ package org.abhinay.stockpulse.controller;
 
 import org.abhinay.stockpulse.model.WatchListItem;
 import org.abhinay.stockpulse.service.WatchListService;
+import org.apache.catalina.connector.Response;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AuthenticationTrustResolverImpl;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
@@ -35,5 +37,16 @@ public class WatchListController {
             return ResponseEntity.status(HttpStatus.CONFLICT).build();
         }
         return ResponseEntity.status(HttpStatus.CREATED).body(added.get());
+    }
+
+    @DeleteMapping("/{symbol}")
+    public ResponseEntity<Void> removeFromWatchList(@PathVariable("symbol") String symbol, Authentication authentication)
+    {
+        boolean removed = watchListService.removeFromWatchList(authentication.getName(), symbol);
+        if(removed)
+        {
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.notFound().build();
     }
 }
