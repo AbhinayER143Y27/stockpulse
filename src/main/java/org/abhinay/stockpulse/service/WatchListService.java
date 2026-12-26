@@ -41,4 +41,12 @@ public class WatchListService {
         WatchListItem item = new WatchListItem(username, symbol.toUpperCase()); // this uppercase is important as the checking and finding will be easy
             return Optional.of(watchListRepository.save(item));
     }
+
+    public boolean removeFromWatchList(String username, String symbol)
+    {
+        Optional<WatchListItem> found = watchListRepository.findByUsernameAndSymbolIgnoreCase(username, symbol);
+        if(found.isEmpty())return false;
+        watchListRepository.delete(found.get());
+        return true;
+    }
 }
