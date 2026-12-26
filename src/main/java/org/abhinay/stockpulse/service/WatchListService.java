@@ -16,4 +16,19 @@ public class WatchListService {
         this.watchListRepository = watchListRepository;
     }
 
+    public List<WatchListItem> getWatchList(String username)
+    {
+        return watchListRepository.findByUsername(username);
+    }
+
+    public Optional<WatchListItem> addToWatchList(String username, String symbol)
+    {
+        if(watchListRepository.existsByUsernameAndSymbolIgnoreCase(username,symbol))
+        {
+            return Optional.empty();
+        }
+        WatchListItem item = new WatchListItem(username, symbol.toUpperCase()); // this uppercase is important as the checking and finding will be easy
+        return Optional.of(watchListRepository.save(item));
+    }
+
 }
