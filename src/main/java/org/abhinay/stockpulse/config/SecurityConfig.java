@@ -26,6 +26,7 @@ public class SecurityConfig{
         http.csrf(csrf->csrf.disable());
         http.authorizeHttpRequests(
                 auth->auth.requestMatchers("/auth/**").permitAll()
+                        .requestMatchers("/error").permitAll()
                         .anyRequest().authenticated()
         );
         http.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
