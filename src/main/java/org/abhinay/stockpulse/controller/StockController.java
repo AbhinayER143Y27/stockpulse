@@ -24,9 +24,9 @@ public class StockController {
     }
 
     @GetMapping("/{symbol}/quote")
-    public String quote(@PathVariable("symbol") String symbol)
+    public double quote(@PathVariable("symbol") String symbol)
     {
-        return alphaVantageClient.getQuote(symbol);
+        return alphaVantageClient.getPrice(symbol);
     }
 
     @GetMapping

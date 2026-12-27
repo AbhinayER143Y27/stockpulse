@@ -1,8 +1,10 @@
 package org.abhinay.stockpulse.client;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.server.ResponseStatusException;
 
 @Component
 public class AlphaVantageClient {
@@ -21,5 +23,20 @@ public class AlphaVantageClient {
                 .uri("/query?function=GLOBAL_QUOTE&symbol={symbol}&apikey={Key}", symbol, apiKey)
                 .retrieve()
                 .body(String.class);
+    }
+
+    public double getPrice(String symbol)
+    {
+        GlobalQuoteResponse response = restClient.get()
+                .uri("/query?function=GLOBAL_QUOTE&symbol={symbol}&apikey={Key}", symbol, apiKey)
+                .retrieve()
+                .body(GlobalQuoteResponse.class);
+
+        if(response == null || response.quote() == null)
+        {
+            throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "No Price for " + symbol);
+        }
+
+        return response.quote().price();
     }
 }
