@@ -2,6 +2,7 @@
 package org.abhinay.stockpulse.controller;
 
 import jakarta.validation.Valid;
+import org.abhinay.stockpulse.client.AlphaVantageClient;
 import org.abhinay.stockpulse.model.Stock;
 import org.abhinay.stockpulse.service.StockService;
 import org.springframework.http.HttpStatus;
@@ -14,10 +15,18 @@ import java.util.List;
 @RequestMapping("/stocks")
 public class StockController {
     private final StockService service;
+    private final AlphaVantageClient alphaVantageClient;
 
-    public StockController(StockService service)
+    public StockController(StockService service, AlphaVantageClient alphaVantageClient)
     {
         this.service = service;
+        this.alphaVantageClient = alphaVantageClient;
+    }
+
+    @GetMapping("/{symbol}/quote")
+    public String quote(@PathVariable("symbol") String symbol)
+    {
+        return alphaVantageClient.getQuote(symbol);
     }
 
     @GetMapping
