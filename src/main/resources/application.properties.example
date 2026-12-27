@@ -6,3 +6,6 @@ spring.datasource.password=stockpulse
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
 jwt.secret=change-me-to-a-long-random-text
+Groww was supposed to be used but we end up using this one only 25 req a day so.
+alphavantage.api-key=your real key
+alphavantage.base-url=https://www.alphavantage.co
