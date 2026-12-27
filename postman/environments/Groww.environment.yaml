@@ -1,0 +1,6 @@
+name: Groww
+values:
+  - key: groww_key
+    value: ''
+  - key: groww_secret
+    value: ''

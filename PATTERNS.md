@@ -78,3 +78,7 @@ The link is JpaRepository<WatchlistItem, Long>. The first type in the brackets t
 It reads WatchlistItem from the brackets.
 It sees that WatchlistItem has @Entity, so it knows this class is a table. The table's name is watchlist_item, the one you saw in Postgres.
 It reads the fields of that class: id, username, symbol. Those are the columns.
+
+@ScheduleEnabling in the main file above the @SpringBootApplication
+@Scheduled(fixedDelay = 5000) // This will go silent if the @EnableScheduling is not in the main, no error and all just silently ignore the @Schedule in here
+and with this the @Service will be bez the scheduled is working only by those objects which are created by spring itself.

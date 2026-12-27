@@ -10,5 +10,4 @@ public interface StockRepository {
     Stock save(Stock stock);
     Optional<Stock> update(String symbol, Stock newStock);
     boolean delete(String symbol);
-
 }
