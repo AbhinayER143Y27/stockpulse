@@ -23,11 +23,11 @@ public class StockController {
         this.alphaVantageClient = alphaVantageClient;
     }
 
-    @GetMapping("/{symbol}/quote")
-    public double quote(@PathVariable("symbol") String symbol)
-    {
-        return alphaVantageClient.getPrice(symbol);
-    }
+//    @GetMapping("/{symbol}/quote")
+//    public double quote(@PathVariable("symbol") String symbol)
+//    {
+//        return alphaVantageClient.getPrice(symbol);
+//    }
 
     @GetMapping
     public List<Stock> getAll()

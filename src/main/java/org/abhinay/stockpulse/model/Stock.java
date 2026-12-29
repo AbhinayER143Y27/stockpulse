@@ -40,4 +40,8 @@ public class Stock {
     public String getSymbol() {
         return symbol;
     }
+
+    public void setPrice(double price) {
+        this.price = price;
+    }
 }
