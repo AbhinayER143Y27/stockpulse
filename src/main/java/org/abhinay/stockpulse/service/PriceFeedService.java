@@ -19,7 +19,7 @@ public class PriceFeedService {
         this.alphaVantageClient = alphaVantageClient;
     }
 
-    @Scheduled(fixedDelay = 21600000)
+    @Scheduled(fixedDelay = 500000) // 21600000
     public void updatePrices()
     {
         List<Stock> stocks = stockRepository.findAll();
