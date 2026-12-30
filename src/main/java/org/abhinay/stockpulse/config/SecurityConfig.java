@@ -1,5 +1,6 @@
 package org.abhinay.stockpulse.config;
 
+import jakarta.servlet.DispatcherType;
 import org.apache.tomcat.util.net.openssl.ciphers.Authentication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -27,6 +28,7 @@ public class SecurityConfig{
         http.authorizeHttpRequests(
                 auth->auth.requestMatchers("/auth/**").permitAll()
                         .requestMatchers("/error").permitAll()
+                        .dispatcherTypeMatchers(DispatcherType.ASYNC).permitAll()
                         .anyRequest().authenticated()
         );
         http.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);

@@ -19,13 +19,6 @@ public class AlphaVantageClient {
         this.restClient = RestClient.create(baseUrl); // this builds the bse url once and then there is no need for that or calling that again and again
     }
 
-    public String getQuote(String symbol) {
-        return restClient.get()
-                .uri("/query?function=GLOBAL_QUOTE&symbol={symbol}&apikey={Key}", symbol, apiKey)
-                .retrieve()
-                .body(String.class);
-    }
-
     @Cacheable(value = "price", key = "#p0")
     public double getPrice(String symbol)
     {
