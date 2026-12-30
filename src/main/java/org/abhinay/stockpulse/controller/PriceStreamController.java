@@ -9,6 +9,7 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 import java.io.IOException;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 @RestController
@@ -27,16 +28,14 @@ public class PriceStreamController {
         return emitter;
     }
 
-    @Scheduled(fixedRate = 2000)
-    public void sendTime()
+    public void SendPrice(String symbol, double price)
     {
         for(SseEmitter emitter : emitters)
         {
             try
             {
-                emitter.send(LocalTime.now().toString());
-            }catch (IOException | IllegalStateException e)
-            {
+                emitter.send(new PriceUpdate(symbol, price), MediaType.APPLICATION_JSON);
+            } catch (IOException | IllegalStateException e) {
                 emitters.remove(emitter);
             }
         }
