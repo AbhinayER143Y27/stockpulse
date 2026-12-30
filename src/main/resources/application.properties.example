@@ -9,3 +9,8 @@ jwt.secret=change-me-to-a-long-random-text
 Groww was supposed to be used but we end up using this one only 25 req a day so.
 alphavantage.api-key=your real key
 alphavantage.base-url=https://www.alphavantage.co
+
+spring.data.redis.host=localhost
+spring.data.redis.port=6379
+spring.cache.type=redis
+spring.cache.redis.time-to-live=6h
