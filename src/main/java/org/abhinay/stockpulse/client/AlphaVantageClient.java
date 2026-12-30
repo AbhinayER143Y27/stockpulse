@@ -1,6 +1,7 @@
 package org.abhinay.stockpulse.client;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
@@ -25,6 +26,7 @@ public class AlphaVantageClient {
                 .body(String.class);
     }
 
+    @Cacheable(value = "price", key = "#p0")
     public double getPrice(String symbol)
     {
         GlobalQuoteResponse response = restClient.get()

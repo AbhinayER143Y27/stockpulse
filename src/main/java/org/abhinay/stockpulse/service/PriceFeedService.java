@@ -19,7 +19,7 @@ public class PriceFeedService {
         this.alphaVantageClient = alphaVantageClient;
     }
 
-    @Scheduled(fixedDelay = 500000) // 21600000
+    @Scheduled(fixedDelay = 5000) // 21600000
     public void updatePrices()
     {
         List<Stock> stocks = stockRepository.findAll();
@@ -33,7 +33,15 @@ public class PriceFeedService {
             } catch (Exception e) {
                 System.out.println(s.getSymbol() + " failed: " + e.getMessage());
             }
-
+            try
+            {
+                Thread.sleep(1500);
+            }
+            catch (InterruptedException e)
+            {
+                Thread.currentThread().interrupt();
+                return;
+            }
         }
     }
 }
