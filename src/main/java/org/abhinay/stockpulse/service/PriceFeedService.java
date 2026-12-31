@@ -22,7 +22,7 @@ public class PriceFeedService {
         this.priceStreamController = priceStreamController;
     }
 
-    @Scheduled(fixedDelay = 5000) // 21600000
+    @Scheduled(fixedDelay = 10000)
     public void updatePrices()
     {
         List<Stock> stocks = stockRepository.findAll();
