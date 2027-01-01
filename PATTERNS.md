@@ -82,3 +82,9 @@ It reads the fields of that class: id, username, symbol. Those are the columns.
 @ScheduleEnabling in the main file above the @SpringBootApplication
 @Scheduled(fixedDelay = 5000) // This will go silent if the @EnableScheduling is not in the main, no error and all just silently ignore the @Schedule in here
 and with this the @Service will be bez the scheduled is working only by those objects which are created by spring itself.
+
+
+Jackson is responsible for the conversion of the java objects to JSON. This is not the only library but the spring uses it as default.
+In this s and stock : .map(s->ResponseEntity.status(HttpStatus.CREATED).body(s)) s is correct bez the stock is from the postman and that will leave the symbol empty.
+
+@controller is to show the page and without the response body any kind of data that will be throw out will lead to errror so response body needs to be added so just combine them and the page will be shown with teh data as well but if all the mehtods are of response entity type that it will still work.
